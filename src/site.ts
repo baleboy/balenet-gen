@@ -4,8 +4,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import path from "node:path";
 import {
     compareByName,
-    inferType,
     parseTopics,
+    validateMetadata,
     sortByDateDescending,
     subFolder,
     type ContentItem,
@@ -80,7 +80,7 @@ export class StaticSite {
             // Parse first, so drafts can be skipped before anything is written
             const items = entries
                 .filter((e) => e.isFile() && e.name.endsWith(".md"))
-                .map((e) => this.parseItem(folder.name, path.join(folderDir, e.name)));
+                .map((e) => this.parseItem(type, folder.name, path.join(folderDir, e.name)));
 
             if (items.some((item) => item.isDraft)) {
                 if (!this.options.includeDrafts) {
@@ -101,9 +101,21 @@ export class StaticSite {
         return targets;
     }
 
-    parseItem(folder: string, markdownFile: string): ContentItem {
-        const { metadata, html } = parseMarkdown(readFileSync(markdownFile, "utf8"));
-        const type = inferType(metadata);
+    parseItem(type: ContentType, folder: string, markdownFile: string): ContentItem {
+        const { metadata, html, hasFrontMatter } = parseMarkdown(readFileSync(markdownFile, "utf8"));
+        const file = path.relative(this.options.sourceDir, markdownFile);
+        if (!hasFrontMatter) {
+            throw new Error(
+                `${file}: no front matter found. The file must start with a block like:\n` +
+                    (type === "post"
+                        ? "  ---\n  title: My post\n  date: 2026-01-31\n  ---"
+                        : "  ---\n  title: My project\n  order: 10\n  image: header.jpg\n  ---"),
+            );
+        }
+        const problems = validateMetadata(type, metadata);
+        if (problems.length > 0) {
+            throw new Error(`${file}: invalid front matter for a ${type}:\n` + problems.map((p) => `  - ${p}`).join("\n"));
+        }
         const common = {
             type,
             title: metadata.title ?? "Untitled",
@@ -113,13 +125,13 @@ export class StaticSite {
         };
 
         if (type === "post") {
-            return { ...common, date: parseDate(metadata.date) ?? new Date(), topics: parseTopics(metadata.topics) };
+            return { ...common, date: parseDate(metadata.date)!, topics: parseTopics(metadata.topics) };
         }
         return {
             ...common,
             topics: [],
-            order: Number.parseInt(metadata.order ?? "", 10) || 0,
-            headerImage: `${folder}/${metadata.image ?? ""}`,
+            order: Number.parseInt(metadata.order!, 10),
+            headerImage: `${folder}/${metadata.image!}`,
         };
     }
 

@@ -6,24 +6,27 @@ import type { Metadata } from "./content.ts";
 export interface ParsedMarkdown {
     metadata: Metadata;
     html: string;
+    /** False when the file has no `---` front matter block at the top. */
+    hasFrontMatter: boolean;
 }
 
 const md = markdownIt({ html: true }).use(youtubeEmbed).use(unwrapImages);
 
 export function parseMarkdown(source: string): ParsedMarkdown {
-    const { metadata, body } = splitFrontMatter(source);
-    return { metadata, html: md.render(body) };
+    const { metadata, body, hasFrontMatter } = splitFrontMatter(source);
+    return { metadata, html: md.render(body), hasFrontMatter };
 }
 
 /**
  * Parses a front matter block of simple `key: value` lines between `---` fences.
  * Values are plain strings (no YAML typing). A line without a colon continues
- * the previous value.
+ * the previous value. Blank lines before the opening fence are ignored.
  */
-export function splitFrontMatter(source: string): { metadata: Metadata; body: string } {
+export function splitFrontMatter(source: string): { metadata: Metadata; body: string; hasFrontMatter: boolean } {
     const text = source.replace(/^﻿/, "").replace(/\r\n/g, "\n");
-    const match = /^---\n([\s\S]*?)\n?^---[ \t]*(?:\n|$)/m.exec(text);
-    if (!match || match.index !== 0) return { metadata: {}, body: text };
+    const start = /^(?:[ \t]*\n)*/.exec(text)![0].length;
+    const match = /^---\n([\s\S]*?)\n?^---[ \t]*(?:\n|$)/m.exec(text.slice(start));
+    if (!match || match.index !== 0) return { metadata: {}, body: text, hasFrontMatter: false };
 
     const metadata: Metadata = {};
     let lastKey: string | undefined;
@@ -42,7 +45,7 @@ export function splitFrontMatter(source: string): { metadata: Metadata; body: st
             lastKey = key;
         }
     }
-    return { metadata, body: text.slice(match[0].length) };
+    return { metadata, body: text.slice(start + match[0].length), hasFrontMatter: true };
 }
 
 const youtubeId = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/;

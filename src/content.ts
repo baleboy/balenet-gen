@@ -9,11 +9,30 @@ export const subFolder: Record<ContentType, string> = {
 
 export type Metadata = Record<string, string>;
 
-/** A post has a `date`; a project has `order` and `image`. */
-export function inferType(metadata: Metadata): ContentType {
-    if (metadata.date !== undefined) return "post";
-    if (metadata.order !== undefined && metadata.image !== undefined) return "project";
-    throw new Error("Could not infer content item type");
+/**
+ * Checks the front matter an item of `type` needs and returns one human-readable
+ * problem per issue (empty when the metadata is valid).
+ */
+export function validateMetadata(type: ContentType, metadata: Metadata): string[] {
+    const problems: string[] = [];
+    const require = (key: string, example: string) => {
+        if (metadata[key] === undefined) problems.push(`missing "${key}" (e.g. "${key}: ${example}")`);
+    };
+
+    require("title", "My title");
+    if (type === "post") {
+        require("date", "2026-01-31");
+        if (metadata.date !== undefined && !/^\d{4}-\d{1,2}-\d{1,2}$/.test(metadata.date)) {
+            problems.push(`"date" must be YYYY-MM-DD, got "${metadata.date}"`);
+        }
+    } else {
+        require("order", "10");
+        require("image", "header.jpg");
+        if (metadata.order !== undefined && !/^-?\d+$/.test(metadata.order)) {
+            problems.push(`"order" must be an integer, got "${metadata.order}"`);
+        }
+    }
+    return problems;
 }
 
 export interface ContentItem {

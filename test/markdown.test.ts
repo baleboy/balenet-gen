@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { makeTopic, parseTopics } from "../src/content.ts";
+import { makeTopic, parseTopics, validateMetadata } from "../src/content.ts";
 import { parseMarkdown, splitFrontMatter } from "../src/markdown.ts";
 
 test("front matter values are trimmed strings; colons in values are kept", () => {
@@ -10,7 +10,26 @@ test("front matter values are trimmed strings; colons in values are kept", () =>
 });
 
 test("text without front matter is all body", () => {
-    assert.deepEqual(splitFrontMatter("# Hi\n"), { metadata: {}, body: "# Hi\n" });
+    assert.deepEqual(splitFrontMatter("# Hi\n"), { metadata: {}, body: "# Hi\n", hasFrontMatter: false });
+});
+
+test("blank lines before the opening fence are ignored", () => {
+    const { metadata, body, hasFrontMatter } = splitFrontMatter("\n  \n---\ntitle: T\n---\nHello\n");
+    assert.equal(hasFrontMatter, true);
+    assert.deepEqual(metadata, { title: "T" });
+    assert.equal(body, "Hello\n");
+});
+
+test("metadata validation names each missing or malformed field", () => {
+    assert.deepEqual(validateMetadata("post", { title: "T", date: "2026-01-31" }), []);
+    assert.deepEqual(validateMetadata("post", { date: "31/01/2026" }), [
+        'missing "title" (e.g. "title: My title")',
+        '"date" must be YYYY-MM-DD, got "31/01/2026"',
+    ]);
+    assert.deepEqual(validateMetadata("project", { title: "T", order: "high" }), [
+        'missing "image" (e.g. "image: header.jpg")',
+        '"order" must be an integer, got "high"',
+    ]);
 });
 
 test("youtube links ending in #embed become an embedded player", () => {
