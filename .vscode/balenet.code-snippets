@@ -1,0 +1,32 @@
+{
+    "Post front matter": {
+        "scope": "markdown",
+        "prefix": "post",
+        "description": "balenet post front matter (starts as a draft)",
+        "body": [
+            "---",
+            "title: ${1:Title}",
+            "date: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
+            "topics: ${2:topic1, topic2}",
+            "draft: true",
+            "---",
+            "",
+            "$0"
+        ]
+    },
+    "Project front matter": {
+        "scope": "markdown",
+        "prefix": "project",
+        "description": "balenet project front matter (starts as a draft)",
+        "body": [
+            "---",
+            "title: ${1:Title}",
+            "order: ${2:10}",
+            "image: ${3:header.jpg}",
+            "draft: true",
+            "---",
+            "",
+            "$0"
+        ]
+    }
+}

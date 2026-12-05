@@ -30,6 +30,10 @@ npm run clean      # Remove site/build/
 
 `npm run dev` accepts `-- --port <n>`, `-- --no-drafts` and `-- --no-open`.
 
+## New posts and projects
+
+Each post is a folder under `site/content/posts/` and each project a folder under `site/content/work/`, holding an `index.md` plus any images. In VS Code, open the empty `index.md`, type `post` (or `project`) and press Ctrl+Space to insert the front matter from `.vscode/balenet.code-snippets`. The post snippet fills in today's date, and both start as drafts.
+
 ## Drafts
 
 Add `draft: true` to a post's or project's front matter to keep it out of the published site. `npm run dev` shows drafts with a banner; `npm run build` and `npm run deploy` skip them entirely.
