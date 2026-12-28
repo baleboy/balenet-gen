@@ -50,7 +50,7 @@
 <li>On the other hand paper manuals have gotten much worse and are basically useless</li>
 <li>The site <a href="https://pcpartpicker.com">PCPartpicker</a> is a godsend to check component compatibility and prices, as well as seeing what other people have built</li>
 </ul>
-<h2>Picking the parts</h2>
+<h2 id="picking-the-parts">Picking the parts</h2>
 <p>Since I didn't know where to start, I googled &quot;budget gaming PC&quot; and landed on this article:</p>
 <p><a href="https://www.tomshardware.com/best-picks/best-pc-builds-gaming">https://www.tomshardware.com/best-picks/best-pc-builds-gaming</a></p>
 <p>The <a href="https://pcpartpicker.com/b/PCsXsY">final build</a> ended up being pretty close, but I went for a full AMD (CPU + GPU) setup. The article recommends the Intel Arc A380 GPU, and I would have really liked to give it a chance since <a href="/work/intel-gfx/">I have worked on it</a>, but fearing driver incompatibilities I decided against it. It was also considerably more expensive than the RX 6400 I went with.</p>
@@ -113,14 +113,14 @@
 <li><a href="https://datatronic.fi">Datatronic</a> for motherboard, memory, SSD and PSU</li>
 <li><a href="https://ktverkkokauppa.fi">KTVerkkokauppa</a> for the GPU which was on discount</li>
 </ul>
-<h2>The build</h2>
+<h2 id="the-build">The build</h2>
 <p>I was a bit uncertain about the build process, of which I remembered very little from my past experiences. I started with the motherboard's instructions, but frankly they were not generous with details. Luckily I found this <a href="https://www.youtube.com/watch?v=BxFKqG1KOlo">video walkthrough of a similar build on Youtube</a>, which gave me confidence. Among other things, it showed that there is a SSD slot with heatsink that I hadn't realized was there and that the instructions made no mentions of.</p>
 <img src="opened-build.jpeg" alt="Open case">
 <p>After a first smoke test I attached the screen and the BIOS menu appeared!</p>
 <p>As I was putting the memory banks next to each other I had a nagging feeling that this wasn't right, and the BIOS confirmed it with a message saying that I should place them in alternate slots. Funny how memory (my memory, not the RAM) works.</p>
 <p>It was now time to install Windows. No more need for pirated CDs (ahem), today the process is to <a href="https://www.microsoft.com/en-us/software-download/windows11">download the ISO image from Microsoft</a> and flash it to a USB memory stick. Here I found another hiccup because I was flashing the USB from Mac. I used the command line as instructed in <a href="https://discussions.apple.com/thread/255485219?answerId=260193685022#260193685022">this forum post</a>, but when the Windows installer launched on the PC it wouldn't find any driver files. After some more googling, it turns out that this happens when flashing the USB from Mac as I did (I can't find the link anymore), so I booted the iMac into Windows and repeated the flashing procedure. After that I was able to continue.</p>
 <p>Except that now the installation process stopped because there was no network, due to the fact that the drivers for the motherboard's on-board Wifi chip weren't included in the Windows disk. I had to download them from MSI's website, copy them to another USB stick and install them from the command line. After this the installation finally completed, and all the hardware was properly configured.</p>
-<h2>Benchmarks</h2>
+<h2 id="benchmarks">Benchmarks</h2>
 <p>The first benchmark I ever ran was 3DMark 2001. I watched its lobby scene, ripped straight off the Matrix, countless times, not just to measure performance but just to look at it because it was cool as hell.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/yg7Vk4b0Ook" 
@@ -262,7 +262,7 @@
 </table>
 </div>
 <p>For an extra 100 EUR I could have gotten the Radeon RX 6600 with twice the performance, which clearly would have been worth it. The 7600 starts to be a bit too expensive for the gain.</p>
-<h2>One last thing: can it run VR?</h2>
+<h2 id="one-last-thing-can-it-run-vr">One last thing: can it run VR?</h2>
 <p>As a final test, I wanted to know if I could play tethered VR using an Oculus Quest 2 attached to the PC, even at the lowest level of graphics detail. Sadly the answer is no, the Oculus app requires 8Gb of video RAM and reported the card as incompatible. That RX 6600 is getting closer and closer...</p>
 
     </div>
@@ -272,6 +272,7 @@
     <footer>
       <div class="footer-inner">
         <span class="footer-copy">&copy; 2026 Francesco Balestrieri</span>
+        <span class="footer-links">&middot; <a href="/about/#how-i-write">How I write</a></span>
       </div>
     </footer>
   </body>

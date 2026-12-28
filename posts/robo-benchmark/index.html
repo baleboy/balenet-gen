@@ -40,7 +40,7 @@
     <div class="post-body">
         <p>I've been a Claude user for some time and even upgraded to the super expensive Max tier recently, but with the amount of new models released every week (or so it feels like) I constantly wonder whether I should stick with it. The common opinion is that it's good practice to have a set of personal benchmarks to see how a model performs against the use cases one cares about, and that's what I set out to do this weekend.</p>
 <p>For a long time I have wished to have a game that recreates the feeling of the giant robot animes from the late 70s and early 80s that I used to watch as a kid, but I haven't found one yet, so I decided to create one as my test. It's not exactly something I do every day, but I care about it and I was curious to see how an AI model would approach it.</p>
-<h2>The test</h2>
+<h2 id="the-test">The test</h2>
 <p>This is the prompt I used. I wrote it &quot;by hand&quot; to avoid favoring any particular model by letting it write the prompt for itself.</p>
 <pre><code>Vyber 5 is a videogame inspired by Japanese giant robot anime from the late 70s and early 80s: think Grendizer, Mazinger, Jeeg, Getter Robot and so forth. It is made for people who used to watch those shows when they were kids and aims to replicate the style, beats and emotions of those series, giving the player the nostalgic feeling of watching one of those shows, while at the same time having agency in most of its parts.
 
@@ -173,11 +173,11 @@ You will work on this alone and will not ask any questions from me. You are done
 </table>
 </div>
 <p>I'm not very confident about the time and costs which were reported by the CLIs themselves, but they are more or less in line with what I spent. Overall, running this test cost me about 50 Euros, on top of the Claude subscription.</p>
-<h2>About the CLIs and tool ecosystem</h2>
+<h2 id="about-the-clis-and-tool-ecosystem">About the CLIs and tool ecosystem</h2>
 <p>I used the different CLIs &quot;native&quot; to each model, so in reality this test evaluated both model and CLI+harness. This was good for me because I hadn't tried other CLIs than Claude Code and was curious to see how the others differed.</p>
 <p>The answer was easy: Claude Code is the best CLI, and Claude has the best tools overall. For one thing, it's the only CLI that showed me screenshots in the chat, which was very useful. Codex was OK, but I sincerely hated Antigravity right after I installed it. To use Antigravity with an API key you need to configure the model in a JSON settings file and pass the key as an environment variable when launching the CLI (it must have been designed by the same people who created Gradle). And before you can start using it, you have to set up a Google Cloud payment and project specific billing, and let's not even get into how complicated it was to figure out how much I had spent. Google really dropped the ball on this one.</p>
 <p>Next are my own, non-AI-assisted observations about each result together with a short &quot;trailer&quot; of the game (also created by Claude), in the order that I tried them.</p>
-<h2>Fable 5.2, high effort</h2>
+<h2 id="fable-52-high-effort">Fable 5.2, high effort</h2>
 <p>Fable 5.2 is Anthropic's most capable (and most expensive) model, and my go-to for any complex tasks, especially non well-defined creative ones. I think it did a good job, the drawing style was good, the playability was OK and especially the cut scenes were great. I didn't ask for audio but was pleasantly surprised by the soundtrack which sounds like a remix of the cartoons that I used as inspiration.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/agE-BAACkcA" 
@@ -185,7 +185,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Astra 6.3, high effort</h2>
+<h2 id="astra-63-high-effort">Astra 6.3, high effort</h2>
 <p>Astra is the model I was most curious to try because I've heard great things about it but haven't used it at all. Graphically it did a good job, maybe slightly better than Fable, but the game was a lot more boring and played very slowly - not sure if it was a performance issue or just tuned that way. In addition to the music it called out the different weapons with synthesized speech, which I didn't love.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/IMk_Nxo-4AI" 
@@ -193,7 +193,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Gemini 4 Carbon, high effort</h2>
+<h2 id="gemini-4-carbon-high-effort">Gemini 4 Carbon, high effort</h2>
 <p>Carbon should be Google's answer to Fable and Opus, but on this task it did very poorly. The soundtrack was terrible and the synthesized speech sounded like Stephen Hawking was piloting the robot. It decided to use the mouse for input, which was a poor choice though admittedly I didn't give any direction in that respect. The graphics make Roblox look like a triple-A game. Disappointing.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/S4eKGy_XKDQ" 
@@ -201,7 +201,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Opus 5.5, high effort</h2>
+<h2 id="opus-55-high-effort">Opus 5.5, high effort</h2>
 <p>Next I tried my usual workhorse, Opus 5.5, that I have used happily for most of my tasks for a while. I think it did as well if not better than Fable, and added Japanese voiceovers that were fun (I said I didn't care about audio but once it was added it was impossible to ignore it).</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/IlSdAdOHU-U" 
@@ -209,7 +209,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Opus 5.6, high effort</h2>
+<h2 id="opus-56-high-effort">Opus 5.6, high effort</h2>
 <p>Opus 5.6 came out a few days before I started and I hadn't used it at all, so I was very curious to try it. It blew it out of the water! Everything was great, the models, the style, the gameplay. The portraits of the characters look like they are out of an anime and not drawn by a 6-year-old like in the previous versions. The only complaint is that for some reason it chose to invert the left and right arrow.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/6MUAlAtQkf4" 
@@ -217,7 +217,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Sonnet 5.6, high effort</h2>
+<h2 id="sonnet-56-high-effort">Sonnet 5.6, high effort</h2>
 <p>Sonnet 5.6 was released at the same time as Opus, and while I didn't have high expectations I decided to try it anyway. Surprisingly, it did almost better than Fable, though the playability was a bit rough. It also swapped the left and right controls, something apparently specific to the 5.6 class of models from Anthropic.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/CT6V0l0B_5w" 
@@ -225,7 +225,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Gemini 4 Neon, high effort</h2>
+<h2 id="gemini-4-neon-high-effort">Gemini 4 Neon, high effort</h2>
 <p>Neon is another new model that supposedly brings Google back in the AI discourse, and I had high hopes given the images used in the intro and the portraits (likely thanks to Nano Banana), but unfortunately the game was just terrible.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/bPzjKbPVhn4" 
@@ -233,7 +233,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Opus 5.6, medium and extra high efforts</h2>
+<h2 id="opus-56-medium-and-extra-high-efforts">Opus 5.6, medium and extra high efforts</h2>
 <p>I tried different effort levels for Opus 5.6 to see what kind of difference they made. The result was good in both cases, and extra high had the most elaborate gameplay, best graphics and the best cutscenes. It would have been my favorite if it wasn't for the clumsy character portraits.</p>
 <p><div class="video-container">
     <iframe src="https://www.youtube.com/embed/MjrFiLcb8RE" 
@@ -247,7 +247,7 @@ You will work on this alone and will not ask any questions from me. You are done
             allowfullscreen>
     </iframe>
 </div></p>
-<h2>Conclusions</h2>
+<h2 id="conclusions">Conclusions</h2>
 <p>At least from this test, Claude emerges as the clear winner. All the Claude models are at the top of the chart, the surprise being that among them, Fable got the lowest score. The rest are, frankly, also-rans. Opus 5.6 is the star, with the high effort version looking the best, but the extra high having the best gameplay. Though the cost was higher, it didn't exceed my subscription usage and as such wasn't a concern, especially when compared with the quality of the work.</p>
 <p>I look forward to try this benchmark again with newer models and will add more personal use cases in the future. But at least based on this I will stick with Opus 5.6 for now.</p>
 
@@ -258,6 +258,7 @@ You will work on this alone and will not ask any questions from me. You are done
     <footer>
       <div class="footer-inner">
         <span class="footer-copy">&copy; 2026 Francesco Balestrieri</span>
+        <span class="footer-links">&middot; <a href="/about/#how-i-write">How I write</a></span>
       </div>
     </footer>
   </body>
