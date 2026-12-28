@@ -1,6 +1,6 @@
 ---
-title: An AI benchmark based on nostalgia 
-date:  2026-12-27
+title: My AI benchmark is a game about giant robots
+date:  2026-12-28
 topics: ai
 ---
 
