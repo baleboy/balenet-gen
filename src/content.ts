@@ -92,7 +92,7 @@ export function parseTopics(value: string | undefined): Topic[] {
     return topics;
 }
 
-function slugify(value: string): string {
+export function slugify(value: string): string {
     return value
         .toLowerCase()
         .replace(/[^\p{L}\p{M}\p{N} _-]/gu, "")

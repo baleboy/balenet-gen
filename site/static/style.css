@@ -756,8 +756,7 @@ footer .footer-copy {
 }
 
 footer .footer-links {
-    display: flex;
-    gap: 24px;
+    color: var(--color-outline);
 }
 
 footer .footer-links a {

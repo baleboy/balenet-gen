@@ -1,7 +1,7 @@
 // Markdown parsing: front matter + markdown-it with site-specific plugins.
 
 import markdownIt, { type MarkdownIt, type StateCore } from "markdown-it";
-import type { Metadata } from "./content.ts";
+import { slugify, type Metadata } from "./content.ts";
 
 export interface ParsedMarkdown {
     metadata: Metadata;
@@ -10,7 +10,7 @@ export interface ParsedMarkdown {
     hasFrontMatter: boolean;
 }
 
-const md = markdownIt({ html: true }).use(youtubeEmbed).use(unwrapImages).use(wrapTables);
+const md = markdownIt({ html: true }).use(youtubeEmbed).use(unwrapImages).use(wrapTables).use(headingIds);
 
 export function parseMarkdown(source: string): ParsedMarkdown {
     const { metadata, body, hasFrontMatter } = splitFrontMatter(source);
@@ -46,6 +46,27 @@ export function splitFrontMatter(source: string): { metadata: Metadata; body: st
         }
     }
     return { metadata, body: text.slice(start + match[0].length), hasFrontMatter: true };
+}
+
+/**
+ * Gives each heading an `id` made from its text, so it can be linked to:
+ * `## How I write` becomes `#how-i-write`. Repeats get a suffix (`-2`, `-3`...).
+ */
+function headingIds(md: MarkdownIt): void {
+    md.core.ruler.push("heading_ids", (state: StateCore) => {
+        const used = new Set<string>();
+        state.tokens.forEach((token, i) => {
+            if (token.type !== "heading_open") return;
+            const text = (state.tokens[i + 1]?.children ?? [])
+                .map((c) => (c.type === "text" || c.type === "code_inline" ? c.content : c.type === "softbreak" ? " " : ""))
+                .join("");
+            const slug = slugify(text) || "section";
+            let id = slug;
+            for (let n = 2; used.has(id); n++) id = `${slug}-${n}`;
+            used.add(id);
+            token.attrSet("id", id);
+        });
+    });
 }
 
 const youtubeId = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/;

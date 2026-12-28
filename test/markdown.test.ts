@@ -53,6 +53,14 @@ test("tables are wrapped in a scrolling container", () => {
     assert.match(html, /<div class="table-container">\s*<table>[^]*<\/table>\s*<\/div>\s*<p>After<\/p>/);
 });
 
+test("headings get unique ids made from their text", () => {
+    const { html } = parseMarkdown("## How I *write*\n\n## [Setup](a.html): `npm`!\n\n## Setup npm\n\n## ???");
+    assert.deepEqual(
+        [...html.matchAll(/<h2 id="([^"]*)">/g)].map((m) => m[1]),
+        ["how-i-write", "setup-npm", "setup-npm-2", "section"],
+    );
+});
+
 test("topics are slugged, capitalized and deduplicated", () => {
     assert.deepEqual(
         parseTopics("Gaming, VR, gaming, ,Retro_Games").map((t) => [t.slug, t.displayName]),
