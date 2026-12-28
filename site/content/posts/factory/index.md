@@ -1,15 +1,15 @@
 ---
-title:  I built a tiny software factory
-date:  2026-11-28
+title:  Late to the party: how I built a tiny software factory
+date:  2026-12-20
 topics: ai, devlog
 draft: true
 ---
 
-Recently the conversation around AI assisted coding has moved from "agents" to factories", and I wanted to understand better what it means. The starting point was this video:
+"Late to the party" could be the title of this blog, or at least its own subsection. Everyone and their mother are creating (or at least talking about) software factories right now, and I am no exception.
 
-In short, a software factory is a system where requirements enter one end, and shippable software comes out of the other. The "human in the loop" is only involved in answering questions and checking the finished product, but doesn't look at code or anything else related to it. How is it different from vibe coding? In vibe coding you start from a vague idea and don't care about things like performance, code quality etc., but in a software factory what you want to build is specified in muh more details, and there are instruments to review code for performance, security and so forth.
+Any article about software factories will tell you that it's not a new idea, and I can testify: back in the early 2000s I was working for Nokia and the software teams were renamed "software factories". Considering how Nokia ended up, someone might rething whether this is a good idea or not, but time will tell.
 
-In practice, a factory is made by several agents with different roles, all coordinated by an orchestrator (and possibly talking to each other). The human interacts only with the orchestrator which surfaces clarificatory questions and needed decisions.
+In short, a software factory is a system (an "agentic loop") where requirements enter one end, and shippable software comes out of the other. The "human in the loop" is only involved in answering questions and checking the finished product, but doesn't look at code or anything else related to it. How is it different from vibe coding, you may ask? In vibe coding you start from a vague idea and iterate delegating all the decision to the agent. A software factory is more structured (in fact its input looks like a software project from the 80s), with well defined functional and non-functional requirements upfront as well as architectural principles, coding guidelines and anything else that describe the finished product on a functional and technincal level.
 
 To test this concept, I decided to use it to create the "ultimate pizza app", something I've tried to do for many years but never managed.
 
@@ -123,3 +123,10 @@ They're not a code reviewer. Most attempts after the first in a slice are fix pa
 **Looks need their own judge.** Accessibility frames can't see a squiggle that's too short or a label with uneven padding. That's why there's a UX reviewer that measures pixels, and it was itself calibrated against bugs the user had found by eye.
 
 **Spec drift is managed in the open.** The spec is a living document with dated user changes, and there's a separate `ideas.md` for "later" so ideas don't creep into the current slice.
+
+## References
+
+Here are some articles I read while writing this post:
+
+https://addyosmani.com/blog/software-factories/
+https://jonathannen.com/principles-of-loop-engineering/
