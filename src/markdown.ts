@@ -10,7 +10,7 @@ export interface ParsedMarkdown {
     hasFrontMatter: boolean;
 }
 
-const md = markdownIt({ html: true }).use(youtubeEmbed).use(unwrapImages);
+const md = markdownIt({ html: true }).use(youtubeEmbed).use(unwrapImages).use(wrapTables);
 
 export function parseMarkdown(source: string): ParsedMarkdown {
     const { metadata, body, hasFrontMatter } = splitFrontMatter(source);
@@ -111,4 +111,15 @@ function unwrapImages(md: MarkdownIt): void {
             }
         }
     });
+}
+
+/**
+ * Puts each table in a container that scrolls sideways, so a wide table does
+ * not stretch the page on small screens (see `.table-container` in style.css).
+ */
+function wrapTables(md: MarkdownIt): void {
+    md.renderer.rules.table_open = (tokens, idx, options, _env, self) =>
+        `<div class="table-container">\n${self.renderToken(tokens, idx, options)}`;
+    md.renderer.rules.table_close = (tokens, idx, options, _env, self) =>
+        `${self.renderToken(tokens, idx, options)}</div>\n`;
 }

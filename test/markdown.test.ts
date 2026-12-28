@@ -48,6 +48,11 @@ test("standalone images are not wrapped in a paragraph", () => {
     assert.match(parseMarkdown("Text ![Alt](a.png)").html, /^<p>Text <img/);
 });
 
+test("tables are wrapped in a scrolling container", () => {
+    const { html } = parseMarkdown("Before\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\nAfter");
+    assert.match(html, /<div class="table-container">\s*<table>[^]*<\/table>\s*<\/div>\s*<p>After<\/p>/);
+});
+
 test("topics are slugged, capitalized and deduplicated", () => {
     assert.deepEqual(
         parseTopics("Gaming, VR, gaming, ,Retro_Games").map((t) => [t.slug, t.displayName]),

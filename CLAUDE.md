@@ -31,7 +31,7 @@ Because type stripping only erases types, avoid TypeScript-only runtime syntax (
 - **src/cli.ts** — argument parsing (`node:util` parseArgs), entry point.
 - **src/site.ts** — `StaticSite.build()`: deletes the build dir, copies `static/`, generates posts and projects, homepage, topic pages, projects page, about page and `sitemap.xml`.
 - **src/content.ts** — `ContentItem` model (posts and projects share one shape), front matter validation per type (errors name the file and each bad field), topics (slug, display name, hash-derived color class).
-- **src/markdown.ts** — front matter parsing and markdown-it with two plugins: YouTube `#embed` links become iframes, and image-only paragraphs render without `<p>`.
+- **src/markdown.ts** — front matter parsing and markdown-it with three plugins: YouTube `#embed` links become iframes, image-only paragraphs render without `<p>`, and tables get a `.table-container` wrapper that scrolls sideways.
 - **src/template.ts** — `TemplateEngine`: fills `{{placeholder}}` HTML templates from `site/templates/`.
 - **src/dev.ts** — dev server: runs the CLI in a child process on each change (so src/ edits apply too), serves `site/build/` and pushes reloads over server-sent events. The reload script is injected at serve time only, never written to disk.
 - **src/config.ts** — site title and URL.

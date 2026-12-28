@@ -530,10 +530,14 @@ article h2 {
     background: var(--color-surface-container);
 }
 
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+}
+
 .post-body table {
     border-collapse: collapse;
     width: 100%;
-    margin: 2rem 0;
     border: 2px solid var(--color-on-surface);
 }
 
