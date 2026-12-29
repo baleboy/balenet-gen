@@ -4,6 +4,8 @@ date:  2026-12-28
 topics: ai
 ---
 
+![Hero Lightning](hero-lightning.jpg)
+
 I've been a Claude user for some time and even upgraded to the super expensive Max tier recently, but with the amount of new models released every week (or so it feels like) I constantly wonder whether I should stick with it. The common opinion is that it's good practice to have a set of personal benchmarks to see how a model performs against the use cases one cares about, and that's what I set out to do this weekend.
 
 For a long time I have wished to have a game that recreates the feeling of the giant robot animes from the late 70s and early 80s that I used to watch as a kid, but I haven't found one yet, so I decided to create one as my test. It's not exactly something I do every day, but I care about it and I was curious to see how an AI model would approach it.
